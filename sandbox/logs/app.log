@@ -1,0 +1,10 @@
+2026-06-01T09:00:10Z INFO service boot complete
+2026-06-01T09:04:22Z WARN cache miss for user_id=1002
+2026-06-01T09:06:01Z INFO login success user=alex
+2026-06-01T09:11:48Z ERROR db timeout on query users_by_region
+2026-06-01T09:12:11Z INFO retry succeeded for request_id=req-12
+2026-06-01T09:20:41Z WARN latency high endpoint=/reports
+2026-06-01T09:22:05Z ERROR upstream payment API unavailable
+2026-06-01T09:23:12Z INFO login success user=sam
+2026-06-01T09:26:44Z WARN cache miss for user_id=1011
+2026-06-01T09:30:05Z ERROR db timeout on query invoice_summary

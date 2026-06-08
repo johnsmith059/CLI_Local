@@ -1,0 +1,9 @@
+.orientation_done
+.module01_done
+.module02_done
+sandbox/results/errors.txt
+sandbox/results/incident-summary.txt
+sandbox/results/errors-only.log
+sandbox/results/info.log
+sandbox/results/cmd.err
+sandbox/results/errors-command.log

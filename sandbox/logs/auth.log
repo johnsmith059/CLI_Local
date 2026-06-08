@@ -1,0 +1,5 @@
+2026-06-01T08:58:00Z auth INFO login success user=alex
+2026-06-01T09:01:17Z auth WARN failed login user=guest reason=bad_password
+2026-06-01T09:03:44Z auth WARN failed login user=guest reason=bad_password
+2026-06-01T09:09:03Z auth INFO login success user=sam
+2026-06-01T09:18:45Z auth WARN failed login user=ops reason=expired_password
