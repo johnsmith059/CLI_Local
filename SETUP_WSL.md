@@ -47,6 +47,14 @@ cd <repo-folder>
 bash scripts/reset-sandbox.sh
 ```
 
+## 7) Launch the Bootcamp Menu
+
+```bash
+bash scripts/bootcamp.sh
+```
+
+Use this menu as the main navigation entrypoint for modules, checks, and progress.
+
 ## Common Issues
 
 ### Command works in Ubuntu but not in PowerShell

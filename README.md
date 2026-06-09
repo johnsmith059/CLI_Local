@@ -33,16 +33,28 @@ If WSL is not ready, start at `SETUP_WSL.md`.
 bash scripts/reset-sandbox.sh
 ```
 
-4. Start with Module 00:
+4. Launch the interactive bootcamp menu:
+
+```bash
+bash scripts/bootcamp.sh
+```
+
+From the menu, choose a module, open its lesson file, and run checks when available.
+
+### Manual Mode (Optional)
+
+If you prefer direct commands, use this flow:
+
+1. Start with Module 00:
 
 ```bash
 cd modules/00-orientation
 ```
 
-5. Read and practice:
+2. Read and practice:
    - `lesson.md`
    - `exercises.md`
-6. Run validation:
+3. Run validation:
 
 ```bash
 bash check.sh
