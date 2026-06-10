@@ -107,7 +107,11 @@ open_module_doc() {
   echo "Press q to leave the viewer."
   echo
 
-  if command -v less >/dev/null 2>&1; then
+  if command -v batcat >/dev/null 2>&1; then
+    batcat --paging=always --style=plain "${doc}"
+  elif command -v bat >/dev/null 2>&1; then
+    bat --paging=always --style=plain "${doc}"
+  elif command -v less >/dev/null 2>&1; then
     "${PAGER:-less}" "${doc}"
   else
     sed -n '1,120p' "${doc}"
