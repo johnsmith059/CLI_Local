@@ -59,6 +59,28 @@ module_doc_path() {
   echo ""
 }
 
+module_exercises_path() {
+  local module_dir="$1"
+  if [[ -f "${REPO_ROOT}/${module_dir}/exercises.md" ]]; then
+    echo "${REPO_ROOT}/${module_dir}/exercises.md"
+    return
+  fi
+  echo ""
+}
+
+view_markdown_file() {
+  local file_path="$1"
+  if command -v batcat >/dev/null 2>&1; then
+    batcat --paging=always --style=plain "${file_path}"
+  elif command -v bat >/dev/null 2>&1; then
+    bat --paging=always --style=plain "${file_path}"
+  elif command -v less >/dev/null 2>&1; then
+    "${PAGER:-less}" "${file_path}"
+  else
+    sed -n '1,120p' "${file_path}"
+  fi
+}
+
 show_module_files() {
   local module_dir="$1"
   local module_label="$2"
@@ -93,6 +115,8 @@ open_module_doc() {
   local module_label="$2"
   local doc
   doc="$(module_doc_path "${module_dir}")"
+  local exercises_doc
+  exercises_doc="$(module_exercises_path "${module_dir}")"
 
   echo
   echo "${module_label}"
@@ -107,20 +131,42 @@ open_module_doc() {
   echo "Press q to leave the viewer."
   echo
 
-  if command -v batcat >/dev/null 2>&1; then
-    batcat --paging=always --style=plain "${doc}"
-  elif command -v bat >/dev/null 2>&1; then
-    bat --paging=always --style=plain "${doc}"
-  elif command -v less >/dev/null 2>&1; then
-    "${PAGER:-less}" "${doc}"
-  else
-    sed -n '1,120p' "${doc}"
-  fi
+  view_markdown_file "${doc}"
 
   echo
   echo "Next steps:"
   echo "1) Practice tasks from the module content."
   echo "2) Run module check from this menu when available."
+
+  echo
+  echo "What would you like to do next?"
+  echo "  1) Open exercises"
+  echo "  2) Return to main menu"
+  echo "  3) Exit bootcamp app"
+  local next_action=""
+  read -r -p "Choose an option [1-3]: " next_action
+
+  case "${next_action}" in
+    1)
+      if [[ -z "${exercises_doc}" ]]; then
+        echo "No exercises.md found for this module."
+      else
+        echo
+        echo "Opening: ${exercises_doc}"
+        echo "Press q to leave the viewer."
+        echo
+        view_markdown_file "${exercises_doc}"
+      fi
+      ;;
+    2)
+      ;;
+    3)
+      return 20
+      ;;
+    *)
+      echo "Invalid choice. Returning to main menu."
+      ;;
+  esac
 }
 
 run_module_check() {
@@ -241,7 +287,17 @@ main_menu() {
     read -r -p "Choose an option [1-6]: " choice
 
     case "${choice}" in
-      1) handle_module_action "start" ;;
+      1)
+        if handle_module_action "start"; then
+          :
+        else
+          local action_status=$?
+          if [[ "${action_status}" -eq 20 ]]; then
+            echo "Good luck with the bootcamp."
+            break
+          fi
+        fi
+        ;;
       2) handle_module_action "files" ;;
       3) handle_module_action "check" ;;
       4) run_progress ;;
